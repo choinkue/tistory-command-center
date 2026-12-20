@@ -38,6 +38,6 @@ git add dashboard_data.json && git commit -m "data: update dashboard_data.json (
 자세한 스키마·절차는 [`CLAUDE.md`](CLAUDE.md)와 [`README_대시보드_클로드코드_활용법.md`](README_대시보드_클로드코드_활용법.md) 참고.
 
 ## 기준 데이터 (2026-12-20)
-- 내과: 공개 37 · 색인 49/14 미생성 · GSC 7일 1/30(3.3%) · AdSense 거절 유지 → 2027-01-19 점검 · 2027-02-02~06 재신청 · E-E-A-T 27/33
-- 투탐: 공개 118 · 색인 84/82(크롤링됨-미색인 44) · GSC 7일 0/31 · Active View 46.94%(목표 65%+) · 페이지당 노출 2.33 · 페이지 RPM $0.53
-- 출처: `work/report_1219_health.html` · `work/report_1219_invest.html` · `work/tistory_full_audit_20261219.md` · `work/blog_monetization_cc_skills_1220.md` · `work/tutom_172_ad_7day_report.md` · `work/tistory_next_login_bundle.md`
+- 내과: 공개 37 · 색인 49/14 미생성 · GSC 7일 1/30(3.3%) · AdSense 거절 유지 → 2027-01-19 점검 · 2027-02-02~06 재신청 · AdSenseReady 90.4(+3.4)·E-E-A-T 28/33
+- 투탐: 공개 118 · 색인 84/82(크롤링됨-미색인 44) · GSC 7일 0/31 · Active View 46.94%(목표 65%+) · 페이지당 노출 2.33 · 페이지 RPM $0.53 · AdSenseReady 89.7(+17.3)
+- 출처: `work/report_1219_health.html` · `work/report_1219_invest.html` · `work/tistory_full_audit_20261219.md` · `work/blog_monetization_cc_skills_1220.md` · `work/tutom_172_ad_7day_report.md` · `work/tistory_next_login_bundle.md` · `work/tistory_post_setup_rescan_1220.md`

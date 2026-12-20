@@ -58,8 +58,9 @@ tistory-command-center/
 | `kpis[6]` | `{label, value(number|string), unit, delta, status}` | `status`: `ok`/`warn`/`bad` |
 | `adSenseApproval` | `{gaugeLabel, done, total, nextCheck, reapply, checklist[{label,state,detail,date}]}` | **health에만 있음** (`state`: `done`/`wait`) |
 | `adPerformance` | `{window, pv, impressions, impressionsPerPv, targetImpressionsPerPv, pageRpm, activeView, activeViewTarget, activeViewPrev, activeView30d, clicks, earnings, month30d{...}, note, checklist[...]}` | **invest에만 있음** |
-| `eeat` | `{ymyl, score, max, pct, source, note}` | YMYL·E-E-A-T (AdSenseReady 7기둥 중 2번째) |
-| `adsenseready` | `{score, seomator, blockers, policyVersion, asOf, pillars[7]{name,label,score,max}}` | 12/19 감사 기준. 재스캔 결과가 나오면 이 블록만 교체 |
+| `eeat` | `{ymyl, score, max, pct, source, note}` | YMYL·E-E-A-T (AdSenseReady 7기둥 중 2번째) — 12/20 재스캔: 내과 28/33 · 투탐 27/33 |
+| `adsenseready` | `{score, seomator, seomatorEeat, blockers, scoreWithoutFalsePositives, policyVersion, asOf, pillars[7]{name,label,score,max}, note}` | 12/20 세팅 후 재스캔: 내과 90.4 · 투탐 89.7 · 블로커 1(오탐). 새 감사가 나오면 이 블록만 교체 |
+| `notices[]` | `{label, text}` | 퍼널 화면 병목 아래 운영 메모 (예: 투탐 '비코인 일 2발행' 현황, '신규 회귀' og:image 96×96) |
 | `metrics` | `{posts, sitemapLoc, rss, reserved, index{indexed,notIndexed,crawledNotIndexed?,updated,note}, gsc7{clicks,impressions,ctr,position,window}, gsc28{...}, pv{today,visitors,asOf,note}}` | |
 | `funnel[7]` | `{n,name,icon,value,unit,sub,pct(0-100),status, bottleneck(bool), note}` | 순서 고정: 발행→색인→노출→클릭→체류·위젯→광고 시인성→예상수익 |
 | `todayDone[]` | string[] | 오늘 완료 세팅 (화면에는 참고용) |
@@ -84,7 +85,7 @@ tistory-command-center/
 4. `screens.silo.*.linkGraph`·`satellites`(카테고리 수), `screens.patterns.*`(최근 5편 유사도 9쌍·WARN 쌍) 새 점검이 있으면 교체.
 5. `screens.feed.today` → 오늘 완료분으로 교체. `screens.oss.actions` → 오늘 적용할 액션 Top 3로 교체(필요 시).
 6. `keyDates`는 날짜가 바뀌었을 때만. 재심사 점검일 `2027-01-19`·재신청 `2027-02-02~06`은 사용자 확정이므로 함부로 바꾸지 않는다.
-7. `eeat`·`adsenseready`는 **새 감사 결과가 나왔을 때만** 교체하고 `asOf`를 갱신한다. 없으면 이전 값 유지(그대로 둔다는 사실을 보고에 적는다).
+7. `eeat`·`adsenseready`는 **새 감사 결과가 나왔을 때만** 교체하고 `asOf`를 갱신한다(12/20 재스캔: `work/tistory_post_setup_rescan_1220.md` · 내과 90.4 / 투탐 89.7 · E-E-A-T 28·27 / 33).
 
 ### 3-3. 검증·배포
 ```bash
