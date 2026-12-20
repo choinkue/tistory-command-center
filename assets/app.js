@@ -270,6 +270,16 @@
         <div class="bn-note">${esc(s.note)}</div>
       </div>`).join('');
 
+    // notices (account-specific operating notes: 비코인 일 2발행 현황 등)
+    const noticeEl = $('#notice-row');
+    if (noticeEl) {
+      noticeEl.innerHTML = (acc.notices || []).map((n) => `
+        <div class="notice">
+          <span class="notice-label">${esc(n.label)}</span>
+          <span class="notice-text">${esc(n.text)}</span>
+        </div>`).join('');
+    }
+
     // focus / drill
     focusStage(state.focus[state.account], true);
   }
