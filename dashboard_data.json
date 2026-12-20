@@ -1,0 +1,456 @@
+{
+  "meta": {
+    "title": "티스토리 2블로그 수익화 전략 대시보드",
+    "subtitle": "내과 건강노트 × 투자탐험가 — 3D Command Center",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-20T14:35:00+09:00",
+    "dataAsOf": "2026-12-20",
+    "author": "소라게 (@parkeunhye71)",
+    "repo": "https://github.com/choinkue/tistory-command-center",
+    "pagesUrl": "https://choinkue.github.io/tistory-command-center/",
+    "principle": "실측 데이터만 입력 — 추정·가짜 수치 없음. 모든 수치는 아래 출처 파일에서 확인한 값이다.",
+    "sources": [
+      { "label": "12/19 21시 일간 보고 (내과)", "path": "work/report_1219_health.html", "note": "GSC 7·28일 실측, 색인, PV, 애드센스, 발행·예약" },
+      { "label": "12/19 21시 일간 보고 (투탐)", "path": "work/report_1219_invest.html", "note": "GSC 7·28일 실측, 색인 84/82, 예약 33편" },
+      { "label": "두 블로그 전수 점검 (2026-12-19)", "path": "work/tistory_full_audit_20261219.md", "note": "153편 전수, 내부링크 그래프, 구조 유사도, AdSenseReady 감점 요인" },
+      { "label": "블로그 수익화 클로드 코드 스킬·오픈소스 조사 (2026-12-20)", "path": "work/blog_monetization_cc_skills_1220.md", "note": "Top 5 저장소 실측(★·푸시일·라이선스), 설치 명령, 2주 플랜" },
+      { "label": "투탐 #172 광고배치 7일 측정 (2026-12-20)", "path": "work/tutom_172_ad_7day_report.md", "note": "Active View 46.94%, 페이지당 노출 2.33, 페이지 RPM $0.53" },
+      { "label": "12/20 1회 로그인 묶음 실행 결과", "path": "work/tistory_next_login_bundle.md", "note": "terms·about·로고·푸터 5링크·허브 3편·위젯 4종 임베드·답글 6건 완료" },
+      { "label": "AdSenseReady-AI 감사 (2026-12-19 01:14~01:39)", "path": "work/adsense_ready_1219.json", "note": "내과 87.0 · 투탐 72.4, 7기둥·블로커·CWV" },
+      { "label": "구조 중복 검사 (2026-12-19 13:56)", "path": "work/_audit_1219/pattern_health_1219pm.md", "note": "최근 5편 유사도 WARN 5/9·7/9, 최고 99%" },
+      { "label": "티스토리 벤치마킹 (2026-11-22)", "path": "work/benchmark_tistory_2026-11-22.md", "note": "상위 티스토리 6곳 실측 계량" },
+      { "label": "경쟁 5곳 비교 (2026-12-07)", "path": "work/competitor_doctor_1207.md", "note": "내과 경쟁 5곳 본문·앵커·광고 계량" },
+      { "label": "공개 블로그 실측 (2026-12-20 14:2x)", "path": "work/tistory-command-center/dashboard_data.json", "note": "공개 글 37 / 118, 카테고리 수, 위젯·허브 URL 200" }
+    ]
+  },
+  "keyDates": [
+    { "label": "주간 자동 진단", "date": "2026-12-21T08:30:00+09:00", "note": "매주 월 08:30 주간 자동 보완 루프" },
+    { "label": "제목·도입부 교정 효과 측정", "date": "2026-12-26", "note": "6편 교정(12/20 반영) 후 7일 창 CTR 전/후 비교" },
+    { "label": "광고 배치 재측정", "date": "2026-12-27T09:30:00+09:00", "note": "페이지당 노출·Active View·RPM 비교 (#115·#109·#107 2차 삽입 후)" },
+    { "label": "내과 허브 3편 공개", "date": "2027-01-02", "note": "① 1/2 15:20 → ② 1/3 15:20 → ③ 1/4 15:20 (상호 링크 삼각형)" },
+    { "label": "애드센스 재심사 점검일", "date": "2027-01-19", "note": "점검 후 2월 초 재신청" },
+    { "label": "애드센스 재신청 창구", "date": "2027-02-02", "endDate": "2027-02-06", "note": "A안 재신청 — 가치 있는 콘텐츠 기준" }
+  ],
+  "shared": {
+    "adsenseAccount": {
+      "publisherId": "pub-4918727324641740",
+      "balance": "$1.95",
+      "today": "$0.00",
+      "last7d": "$0.01",
+      "last28d": "$0.02",
+      "thisMonth": "$0.02",
+      "payoutThreshold": "$100",
+      "note": "12/19 20:5x 읽기전용 조회. 7일 수입은 전액 invest-join에서 발생."
+    },
+    "footer": "실측 데이터만 사용 · 가짜 수치 0 · 데이터 분리 구조(dashboard_data.json)"
+  },
+  "accountOrder": ["health", "invest"],
+  "accounts": {
+    "health": {
+      "key": "health",
+      "name": "내과 건강노트",
+      "handle": "health-liver",
+      "url": "https://health-liver.tistory.com",
+      "tagline": "검진 결과지·수치 해석 · YMYL 건강",
+      "accent": "mint",
+      "verdict": "애드센스 거절 유지 · 2027-02 재신청 대비 세팅 완료",
+      "statusLine": "2026-12-11 22:04 '가치가 별로 없는 콘텐츠' · 9일째 변동 없음",
+      "heroStats": [
+        { "label": "공개 글", "value": "37", "unit": "편", "sub": "예약 18편 (12/20~1/8)" },
+        { "label": "색인", "value": "49", "unit": "/ 14 미생성", "sub": "12/14 갱신 · 변동 5일" },
+        { "label": "GSC 7일", "value": "1", "unit": "클릭 · 30 노출", "sub": "CTR 3.3% · 10.2위" },
+        { "label": "재심사 점검", "value": "D-30", "unit": "2027-01-19", "sub": "재신청 2027-02-02~06", "countdownTo": "2027-01-19T00:00:00+09:00" }
+      ],
+      "kpis": [
+        { "label": "공개 글", "value": 37, "unit": "편", "delta": "+1 (#62 12/19)", "status": "ok" },
+        { "label": "색인 생성", "value": 49, "unit": "/ 63", "delta": "미생성 14", "status": "warn" },
+        { "label": "7일 노출", "value": 30, "unit": "회", "delta": "1클릭 · CTR 3.3%", "status": "warn" },
+        { "label": "28일 노출", "value": 114, "unit": "회", "delta": "2클릭 · CTR 1.8%", "status": "warn" },
+        { "label": "구독자", "value": 15, "unit": "명", "delta": "12/18 캡처", "status": "ok" },
+        { "label": "애드센스", "value": 0, "unit": "USD (7일)", "delta": "미승인 · 잔고 $1.95", "status": "bad" }
+      ],
+      "adSenseApproval": {
+        "gaugeLabel": "세팅 체크리스트 완료",
+        "done": 9,
+        "total": 11,
+        "nextCheck": "2027-01-19",
+        "reapply": "2027-02-02 ~ 2027-02-06",
+        "checklist": [
+          { "label": "이용약관 /pages/terms 신설", "state": "done", "detail": "HTML블럭 · 주소 terms · 200", "date": "2026-12-20" },
+          { "label": "소개 /pages/about 패치", "state": "done", "detail": "문의·운영원칙·개인정보 링크 추가", "date": "2026-12-20" },
+          { "label": "개인정보처리방침·문의 페이지", "state": "done", "detail": "/pages/privacy · /pages/contact 200", "date": "기존" },
+          { "label": "푸터 5링크 200", "state": "done", "detail": "운영원칙·개인정보·소개·문의·이용약관", "date": "2026-12-20" },
+          { "label": "헤더 로고 경량화", "state": "done", "detail": "1,407,555B → 19,127B (−98.6%) · 96×96", "date": "2026-12-20" },
+          { "label": "깨진 404 내부링크 #61 교체", "state": "done", "detail": "골밀도 골감소증 글로 교체", "date": "2026-12-20" },
+          { "label": "허브 3편 예약 + 상호링크", "state": "done", "detail": "2027-01-02·03·04 15:20 예약", "date": "2026-12-20" },
+          { "label": "위젯 2종 임베드", "state": "done", "detail": "health-checkup #71 · medical-cost #68", "date": "2026-12-20" },
+          { "label": "미답변 외부 댓글 답글", "state": "done", "detail": "내과 #42·#60 포함 6건 (공개 API 확인)", "date": "2026-12-20" },
+          { "label": "E-E-A-T 콘텐츠 보강", "state": "wait", "detail": "허브 공개(1/2~4) 후 · 1월 20편 보류 중", "date": "대기" },
+          { "label": "재신청 창구 제출", "state": "wait", "detail": "2027-02-02 ~ 2027-02-06 A안", "date": "예정" }
+        ]
+      },
+      "eeat": {
+        "ymyl": "건강·의료 (YMYL)",
+        "score": 27,
+        "max": 33,
+        "pct": 81.8,
+        "source": "AdSenseReady-AI 7기둥 중 Content Depth, Originality & E-E-A-T Quality (2026-12-19 감사)",
+        "note": "12/20 세팅 후 비로그인 재스캔은 별도 실행 중. YMYL 모의 채점(search-quality-rater)은 오늘 Top 3 액션."
+      },
+      "adsenseready": {
+        "score": 87.0,
+        "seomator": 84,
+        "blockers": 1,
+        "policyVersion": "2026.11.3",
+        "asOf": "2026-12-19 01:14~01:39",
+        "pillars": [
+          { "name": "Mandatory Legal & Trust Foundation", "label": "법적·신뢰 기둥", "score": 17, "max": 22 },
+          { "name": "Content Depth, Originality & E-E-A-T", "label": "콘텐츠 깊이·E-E-A-T", "score": 27, "max": 33 },
+          { "name": "Technical Crawlability & Web Health", "label": "기술 크롤링", "score": 22, "max": 25 },
+          { "name": "Site Navigation, Architecture & UX", "label": "내비·구조·UX", "score": 18, "max": 18 },
+          { "name": "Google Publisher Policies", "label": "퍼블리셔 정책", "score": 22, "max": 22 },
+          { "name": "Ad Placement Ergonomics", "label": "광고 배치", "score": 8, "max": 14 },
+          { "name": "Organic Search Footprint", "label": "자연 검색 기반", "score": 9, "max": 9 }
+        ]
+      },
+      "metrics": {
+        "posts": 37,
+        "sitemapLoc": 52,
+        "rss": 40,
+        "reserved": 18,
+        "index": { "indexed": 49, "notIndexed": 14, "updated": "2026-12-14", "note": "NOINDEX 5 · 404 2 · 대체 2 · robots 1 · 발견됨 3 · 크롤링됨 1" },
+        "gsc7": { "clicks": 1, "impressions": 30, "ctr": 3.3, "position": 10.2, "window": "2026-12-11~12-17" },
+        "gsc28": { "clicks": 2, "impressions": 114, "ctr": 1.8, "position": 14.1, "window": "2026-11-20~12-17" },
+        "pv": { "today": 5, "visitors": 2, "asOf": "2026-12-18 13:14", "note": "12/19·12/20 신규 캡처 없음" }
+      },
+      "funnel": [
+        { "n": 1, "name": "발행", "icon": "✍️", "value": "37", "unit": "편 공개", "sub": "예약 18편 (12/20~1/8) · 13일 연속 발행", "pct": 100, "status": "ok", "bottleneck": false, "note": "12/19 #62 공개 · 12/20 #49 15:31 예약" },
+        { "n": 2, "name": "색인", "icon": "🗂️", "value": "49", "unit": "생성 / 14 미생성", "sub": "GSC 12/14 갱신 · 변동 5일째", "pct": 78, "status": "warn", "bottleneck": false, "note": "미생성 14 = NOINDEX 5 · 404 2 · 대체 2 · robots 1 · 발견됨 3 · 크롤링됨 1" },
+        { "n": 3, "name": "노출", "icon": "👁️", "value": "30", "unit": "7일 노출", "sub": "28일 114 · 평균 10.2위", "pct": 30, "status": "warn", "bottleneck": false, "note": "28일 0클릭 상위 5편이 노출 70/114 (61.4%)" },
+        { "n": 4, "name": "클릭", "icon": "🖱️", "value": "1", "unit": "7일 클릭", "sub": "CTR 3.3% · 28일 2클릭 (1.8%)", "pct": 25, "status": "warn", "bottleneck": true, "note": "7일 클릭 1건 = wbc-3000 (1/2, 11위) · 28일 2클릭" },
+        { "n": 5, "name": "체류·위젯", "icon": "🧮", "value": "2", "unit": "위젯 임베드", "sub": "health-checkup #71 · medical-cost #68 · 세션당 1.09p (12/07)", "pct": 65, "status": "ok", "bottleneck": false, "note": "허브 3편(1/2~4) 공개 전까지 위젯 2종은 예약 글에 대기" },
+        { "n": 6, "name": "광고 시인성", "icon": "📣", "value": "0", "unit": "광고 노출", "sub": "애드센스 미승인 → 광고 게재 불가", "pct": 0, "status": "bad", "bottleneck": true, "note": "2026-12-11 22:04 거절 유지 · 재신청 2027-02-02~06" },
+        { "n": 7, "name": "예상수익", "icon": "💵", "value": "$0.00", "unit": "7일", "sub": "미승인 · 계정 7일 $0.01은 전액 투탐", "pct": 4, "status": "bad", "bottleneck": false, "note": "계정 잔고 $1.95 · 이번 달 $0.02" }
+      ],
+      "todayDone": [
+        "이용약관 /pages/terms 신설 (200)",
+        "/pages/about 패치 — 문의·운영원칙·개인정보 링크",
+        "헤더 로고 1,407,555B → 19,127B (−98.6%)",
+        "푸터 5링크 200 (운영원칙·개인정보·소개·문의·이용약관)",
+        "허브 3편 상호 링크 (1/2·1/3·1/4 예약)",
+        "위젯 2종 임베드 — health-checkup #71 · medical-cost #68",
+        "#61 404 링크 교체 · #18·#13·#22 제목·도입부 교정",
+        "외부 댓글 답글 완료 (내과 #42·#60 포함 총 6건)"
+      ]
+    },
+    "invest": {
+      "key": "invest",
+      "name": "투자탐험가",
+      "handle": "invest-join",
+      "url": "https://invest-join.tistory.com",
+      "tagline": "코인·세금·ETF·연금 — 공격적 수익화 보드",
+      "accent": "gold",
+      "verdict": "애드센스 준비됨 · 페이지당 노출 2.33 충족 · Active View 46.94% 미달",
+      "statusLine": "AdSenseReady 72.4 → 법적 기둥 1/22(12/19) → 12/20 /pages/* 4종 신설로 보강",
+      "heroStats": [
+        { "label": "색인", "value": "84", "unit": "/ 82 미생성", "sub": "크롤링됨-미색인 44" },
+        { "label": "GSC 7일", "value": "0", "unit": "클릭 · 31 노출", "sub": "CTR 0% · 9.3위" },
+        { "label": "Active View", "value": "46.94", "unit": "%", "sub": "목표 65%+ · 직전 50.00%" },
+        { "label": "7일 수입", "value": "$0.01", "unit": "USD", "sub": "페이지 RPM $0.53" }
+      ],
+      "kpis": [
+        { "label": "공개 글", "value": 118, "unit": "편", "delta": "+1 (#128 12/20 11:38)", "status": "ok" },
+        { "label": "색인 생성", "value": 84, "unit": "/ 166", "delta": "미생성 82 · 크롤링됨-미색인 44", "status": "bad" },
+        { "label": "7일 노출", "value": 31, "unit": "회", "delta": "0클릭 · CTR 0%", "status": "warn" },
+        { "label": "28일 노출", "value": 358, "unit": "회", "delta": "9클릭 · CTR 2.5%", "status": "warn" },
+        { "label": "페이지당 노출", "value": 2.33, "unit": "회/PV", "delta": "목표 ≥ 1.3 충족", "status": "ok" },
+        { "label": "Active View", "value": 46.94, "unit": "%", "delta": "목표 ≥ 65% · 미달", "status": "bad" }
+      ],
+      "adPerformance": {
+        "window": "2026-12-13 ~ 12-19 (7일)",
+        "prevWindow": "2026-12-06 ~ 12-12",
+        "pv": 21,
+        "impressions": 49,
+        "impressionsPerPv": 2.33,
+        "targetImpressionsPerPv": 1.3,
+        "prevImpressionsPerPv": 0.94,
+        "previous23dImpressionsPerPv": 0.67,
+        "pageRpm": 0.53,
+        "impressionRpm": 0.23,
+        "activeView": 46.94,
+        "activeViewTarget": 65,
+        "activeViewPrev": 50.0,
+        "activeView30d": 48.33,
+        "activeViewBaseline1211": 62.5,
+        "clicks": 0,
+        "earnings": "$0.01",
+        "month30d": { "pv": 127, "impressions": 120, "pageRpm": 0.20, "activeView": 48.33, "earnings": "$0.03" },
+        "note": "페이지당 노출 2.33 = 노출 49 ÷ PV 21. 표본이 21PV·49노출로 얇음.",
+        "checklist": [
+          { "label": "페이지당 노출 목표 ≥ 1.3", "state": "done", "detail": "실측 2.33 (노출 49 ÷ PV 21) · 직전 7일 0.94", "date": "12/13~19" },
+          { "label": "Active View 목표 ≥ 65%", "state": "wait", "detail": "실측 46.94% · 직전 7일 50.00% · 30일 48.33%", "date": "미달" },
+          { "label": "30% 지점 광고 블록 2차 삽입", "state": "done", "detail": "#115·#109·#107 (12/20 1회 로그인) → 12/27 재측정", "date": "12/20" },
+          { "label": "7일 클릭·수입", "state": "wait", "detail": "0클릭 · $0.01 · 페이지 RPM $0.53 · 표본 21PV", "date": "12/13~19" },
+          { "label": "법적·신뢰 기둥 재스캔", "state": "wait", "detail": "/pages/* 4종·푸터 5링크·로고 신설 후 12/19 1/22 → 재스캔 대기", "date": "12/20" }
+        ]
+      },
+      "eeat": {
+        "ymyl": "금융·세금 (YMYL)",
+        "score": 27,
+        "max": 33,
+        "pct": 81.8,
+        "source": "AdSenseReady-AI 7기둥 중 Content Depth, Originality & E-E-A-T Quality (2026-12-19 감사)",
+        "note": "12/19 법적·신뢰 기둥 1.0/22 → 12/20 /pages/{about,privacy,contact,terms} 4종·푸터 5링크 신설."
+      },
+      "adsenseready": {
+        "score": 72.4,
+        "seomator": 85,
+        "blockers": 4,
+        "policyVersion": "2026.11.3",
+        "asOf": "2026-12-19 01:14~01:39",
+        "pillars": [
+          { "name": "Mandatory Legal & Trust Foundation", "label": "법적·신뢰 기둥", "score": 1, "max": 22 },
+          { "name": "Content Depth, Originality & E-E-A-T", "label": "콘텐츠 깊이·E-E-A-T", "score": 27, "max": 33 },
+          { "name": "Technical Crawlability & Web Health", "label": "기술 크롤링", "score": 22, "max": 25 },
+          { "name": "Site Navigation, Architecture & UX", "label": "내비·구조·UX", "score": 18, "max": 18 },
+          { "name": "Google Publisher Policies", "label": "퍼블리셔 정책", "score": 22, "max": 22 },
+          { "name": "Ad Placement Ergonomics", "label": "광고 배치", "score": 8, "max": 14 },
+          { "name": "Organic Search Footprint", "label": "자연 검색 기반", "score": 9, "max": 9 }
+        ]
+      },
+      "metrics": {
+        "posts": 118,
+        "sitemapLoc": 136,
+        "rss": 50,
+        "reserved": 33,
+        "index": { "indexed": 84, "notIndexed": 82, "crawledNotIndexed": 44, "updated": "2026-12-14", "note": "NOINDEX 22 · 404 6 · robots 2 · 대체 2 · 4xx 1 · 크롤링됨-현재 색인 미생성 44 · 발견됨 5" },
+        "gsc7": { "clicks": 0, "impressions": 31, "ctr": 0, "position": 9.3, "window": "2026-12-11~12-17" },
+        "gsc28": { "clicks": 9, "impressions": 358, "ctr": 2.5, "position": 14.5, "window": "2026-11-20~12-17" },
+        "pv": { "today": null, "visitors": null, "asOf": "2026-12-13 09:51", "note": "PV 7 · UV 6 (12/13) · 6일째 확인 불가" }
+      },
+      "funnel": [
+        { "n": 1, "name": "발행", "icon": "✍️", "value": "118", "unit": "편 공개", "sub": "예약 33편 (12/20~1/30) · 13일 연속 발행", "pct": 100, "status": "ok", "bottleneck": false, "note": "12/20 #128 11:38 공개 · 비코인 일 2발행 허용(12/19)" },
+        { "n": 2, "name": "색인", "icon": "🗂️", "value": "84", "unit": "생성 / 82 미생성", "sub": "크롤링됨-미색인 44 · 12/14 갱신", "pct": 51, "status": "bad", "bottleneck": true, "note": "미색인 10편 GSC 재요청 10/10(12/19) · 결과 대기" },
+        { "n": 3, "name": "노출", "icon": "👁️", "value": "31", "unit": "7일 노출", "sub": "28일 358 · 평균 9.3위", "pct": 25, "status": "warn", "bottleneck": false, "note": "12/13·14·16·17 0노출 · 28일 0클릭 대량 노출 118/358 (33.0%)" },
+        { "n": 4, "name": "클릭", "icon": "🖱️", "value": "0", "unit": "7일 클릭", "sub": "CTR 0% · 28일 9클릭 (2.5%)", "pct": 0, "status": "bad", "bottleneck": true, "note": "12/10 1클릭 창 이탈 · 28일 상위: gopax 5클릭 (16.13%)" },
+        { "n": 5, "name": "체류·위젯", "icon": "🧮", "value": "3", "unit": "위젯 + 허브", "sub": "gold-tax · tax-saver · us-stock-tax + calculator-hub", "pct": 78, "status": "ok", "bottleneck": false, "note": "페이지당 노출 2.33 (직전 0.94) · 페이지 RPM $0.53" },
+        { "n": 6, "name": "광고 시인성", "icon": "📣", "value": "46.94", "unit": "% Active View", "sub": "목표 65%+ · 직전 7일 50.00% · 30일 48.33%", "pct": 72, "status": "warn", "bottleneck": true, "note": "노출 49 (7일) · 디스플레이·수동 48 (98%) · 30% 지점 블록 2차 확대 후 12/27 재측정" },
+        { "n": 7, "name": "예상수익", "icon": "💵", "value": "$0.01", "unit": "7일", "sub": "30일 $0.03 · 페이지 RPM $0.53 · 잔고 $1.95", "pct": 8, "status": "warn", "bottleneck": false, "note": "7일 0클릭 · 예상수입 $0.01 · 표본 21PV" }
+      ],
+      "todayDone": [
+        "투탐 /pages/* 4종 신설 (about·privacy·contact·terms)",
+        "스킨 푸터 5링크 + order-menu 이용약관 200",
+        "헤더 로고 716,723B → 23,210B (−96.8%)",
+        "위젯 3종 — gold-tax #171 · tax-saver #172 · us-stock-tax #170",
+        "calculator-hub 연결 (계산기 10종 · 200)",
+        "#127 404 링크 교체 + 내부링크 2개 · #115·#105·#103 제목·도입부 교정",
+        "노출 상위 3편(#115·#109·#107) 30% 지점 광고 블록 삽입",
+        "방명록 허용 전환 · 외부 댓글 답글 (#127·#144·#168·#172)"
+      ]
+    }
+  },
+  "screens": {
+    "silo": {
+      "title": "주제 사일로 — 허브 ↔ 위성 ↔ 위젯",
+      "desc": "허브가 검색 유입의 중심을 잡고, 위성 글이 주제 권위를 쌓고, 위젯이 체류·재방문을 만든다.",
+      "health": {
+        "hub": {
+          "label": "검진결과 읽기 허브 3편",
+          "short": "검진결과 읽기<br>허브 3편",
+          "status": "예약 2027-01-02 ~ 01-04",
+          "items": [
+            { "order": 1, "title": "검진 결과지 정상B, 먼저 볼 4단계 — 재검 시점", "when": "2027-01-02 15:20", "slug": "checkup-result-reading-order-normalb-4steps" },
+            { "order": 2, "title": "혈액검사 8종, 결과지에서 먼저 볼 줄 — 판정 기준", "when": "2027-01-03 15:20", "slug": "blood-test-8-markers-result-reading" },
+            { "order": 3, "title": "국가건강검진 대상·주기, 사무직 2년 비사무직 1년", "when": "2027-01-04 15:20", "slug": "national-checkup-target-cycle-copay-zero" }
+          ]
+        },
+        "satellites": [
+          { "name": "건강검진·수치해석", "count": 9 },
+          { "name": "소화기·간장내과", "count": 7 },
+          { "name": "심장·혈관·순환기내과", "count": 6 },
+          { "name": "당뇨·갑상선·내분비내과", "count": 5 },
+          { "name": "신장·비뇨기내과", "count": 5 },
+          { "name": "혈액·조혈내과", "count": 4 },
+          { "name": "일상", "count": 1 }
+        ],
+        "widgets": [
+          { "name": "health-checkup-widget", "target": "#71 정상B 4단계 (2027-01-02 예약)", "url": "https://choinkue.github.io/health-checkup-widget/widget.html", "bytes": 22369 },
+          { "name": "medical-cost-widget", "target": "#68 대장내시경 비용 (2027-01-06 예약)", "url": "https://choinkue.github.io/medical-cost-widget/widget.html", "bytes": 19605 }
+        ],
+        "linkGraph": { "edges": 70, "inZero": 14, "outZero": 1, "orphan": 1, "asOf": "2026-12-19", "note": "완전 고아 1(운영 원칙) → 12/20 about→운영원칙 링크로 해소 · #61 404 링크 교체" }
+      },
+      "invest": {
+        "hub": {
+          "label": "계산기 허브 (calculator-hub)",
+          "short": "계산기 허브<br>calculator-hub",
+          "status": "라이브 200 · 계산기 10종",
+          "url": "https://choinkue.github.io/calculator-hub/",
+          "items": [
+            { "order": 1, "title": "금현물·금ETF 세후 수익 #gold-tax", "when": "gold-tax-widget" },
+            { "order": 2, "title": "연금저축·ISA 절세 #tax-saver", "when": "tax-saver-widget" },
+            { "order": 3, "title": "해외주식 양도세·손익통산 #us-stock-tax", "when": "us-stock-tax-widget" },
+            { "order": 4, "title": "건강검진 5대 수치 자가판독 #health-checkup", "when": "health-checkup-widget" },
+            { "order": 5, "title": "실손보험·의료비 공제 #medical-cost", "when": "medical-cost-widget" },
+            { "order": 6, "title": "연봉 실수령액·퇴직금 #salary", "when": "자체 위젯" },
+            { "order": 7, "title": "글자수·바이트·원고지 #text-counter", "when": "자체 위젯" },
+            { "order": 8, "title": "이미지 압축·WebP 변환 #image-tools", "when": "자체 위젯" },
+            { "order": 9, "title": "대출 이자·월 상환액 #loan", "when": "자체 위젯" },
+            { "order": 10, "title": "내과 비급여 시세 비교 #hira-price", "when": "준비 중" }
+          ]
+        },
+        "satellites": [
+          { "name": "세금·신고", "count": null },
+          { "name": "거래소·출금", "count": null },
+          { "name": "ETF·미국주식", "count": null },
+          { "name": "환율·금·대체자산", "count": null },
+          { "name": "시장 이슈·일정", "count": null },
+          { "name": "코인 종목 리뷰", "count": 3 },
+          { "name": "일상", "count": null }
+        ],
+        "widgets": [
+          { "name": "gold-tax-widget", "target": "#171 KRX 금현물 1g 계좌", "url": "https://choinkue.github.io/gold-tax-widget/widget.html", "bytes": 16603 },
+          { "name": "tax-saver-widget", "target": "#172 연금저축·IRP 900만원", "url": "https://choinkue.github.io/tax-saver-widget/widget.html", "bytes": 20938 },
+          { "name": "us-stock-tax-widget", "target": "#170 SCHD vs 국내 배당 ETF", "url": "https://choinkue.github.io/us-stock-tax-widget/widget.html", "bytes": 17064 }
+        ],
+        "linkGraph": { "edges": 104, "inZero": 79, "outZero": 66, "orphan": 58, "asOf": "2026-12-19", "note": "완전 고아 58 · in=0 79(운영기 18) · out=0 66(운영기 5) · active 카니발 12쌍/10클러스터" }
+      }
+    },
+    "patterns": {
+      "title": "5패턴(A~E) 다양성 분포",
+      "rule": "같은 블로그에서 직전 3편과 같은 구조 코드 금지 · 구조 유사도 70%↑ WARN · 신규 초안은 pattern_diversity_check.py --strict 통과",
+      "codes": [
+        { "code": "A", "name": "결론 선행(두괄식)형", "desc": "첫 문단에 결론·핵심 수치를 먼저 제시", "template": { "health": "M1 수치·시세 선제시형 · M3 분기 가이드형", "invest": "F1 손익·세금 비교표 선제시형" } },
+        { "code": "B", "name": "경험·시행착오형", "desc": "실제 사례·시행착오 1장면에서 출발", "template": { "health": "M5 실제 사례·원인 해부형", "invest": "F4 실제 투자 실수 역추적형" } },
+        { "code": "C", "name": "비교·대조형", "desc": "두 대상·기준을 나란히 비교표로 대조", "template": { "health": "M1 수치 비교표", "invest": "F3 계좌·상품 조건 분기형 · F5 시장·데이터 심층 분석형" } },
+        { "code": "D", "name": "오해 깨기(Q&A)형", "desc": "흔한 착각 3가지를 질문으로 던지고 팩트 검증", "template": { "health": "M2 진료실 오해 vs 팩트 Q&A형", "invest": "F4 세금·수수료 함정 FAQ" } },
+        { "code": "E", "name": "단계 실행형", "desc": "타임라인·단계별 체크리스트로 행동 유도", "template": { "health": "M4 내원 전·후 타임라인형", "invest": "F2 D-day·일정 타임라인형" } }
+      ],
+      "health": {
+        "label": "내과 건강노트",
+        "firstBlockDist": [ { "label": "콜아웃", "value": 3 }, { "label": "서사", "value": 2 } ],
+        "h2Dist": [ { "label": "6개", "value": 1 }, { "label": "7개", "value": 4 } ],
+        "signatures": [ "CALLOUT·TABLE·FAQ", "TABLE", "CALLOUT·TABLE·FAQ", "CALLOUT·TABLE·IMG_GRID·FAQ", "CALLOUT·TABLE·FAQ·IMG_GRID" ],
+        "warnPairs": 5,
+        "totalPairs": 9,
+        "highSimilarPosts": 3,
+        "maxSim": 99,
+        "maxPair": "자궁경부암 ↔ 인지기능검사",
+        "verdict": "⚠️ 구조 중복 다수",
+        "pairs": [ 46, 99, 46, 87, 44, 87, 64, 79, 83 ],
+        "chars": [ 2470, 1922, 2533, 2470, 2491 ]
+      },
+      "invest": {
+        "label": "투자탐험가",
+        "firstBlockDist": [ { "label": "콜아웃", "value": 0 }, { "label": "서사", "value": 5 } ],
+        "h2Dist": [ { "label": "6개", "value": 2 }, { "label": "7개", "value": 1 }, { "label": "8개", "value": 2 } ],
+        "signatures": [ "TABLE·FAQ", "TABLE", "TABLE·FAQ", "TABLE·IMG_GRID·FAQ", "TABLE·IMG_GRID·FAQ" ],
+        "warnPairs": 7,
+        "totalPairs": 9,
+        "highSimilarPosts": 4,
+        "maxSim": 99,
+        "maxPair": "지니어스법 ↔ 특금법",
+        "verdict": "⚠️ 구조 중복 다수",
+        "pairs": [ 79, 95, 75, 78, 64, 82, 64, 82, 99 ],
+        "chars": [ 2144, 2076, 2036, 1779, 1836 ]
+      },
+      "note": "최근 5편(2026-12-15~19) 실측 구조 프로필. A~E 코드는 SOP §38 정의이며, 최근 5편의 A~E 코드 배정은 점검기 적용 전이라 첫 블록·H2·시그니처 실측치로 분포를 표시한다."
+    },
+    "benchmark": {
+      "title": "체류시간·벤치마킹 트렌드 레이더",
+      "desc": "티스토리 상위 6곳(2026-11-22 실측)과 내과 경쟁 5곳(2026-12-07 실측)을 같은 스크립트로 계량한 값. 우리 블로그 적용 확정 기법 12종(2026-12-20 '섞어줘' 2종 + '녹여줘' 3종 포함)을 함께 싣는다.",
+      "blogs": [
+        { "name": "디센트 법률사무소", "handle": "decentlaw", "field": "코인·법률", "rank": "다음 1위", "chars": 3153, "images": 1, "tables": 1, "h2": "8/3", "anchors": 7, "internal": 8, "tags": 3, "ads": 0, "note": "먼저 읽는 핵심 답변 414자 + 번호 질문형 H2 + FAQ. 광고 0개." },
+        { "name": "월급쟁이 금융노트", "handle": "moneyynote", "field": "코인·세금", "rank": "다음 2위", "chars": 2926, "images": 4, "tables": 2, "h2": "0/8", "anchors": 0, "internal": 6, "tags": 0, "ads": 1, "note": "태그 0개로 2위 — 태그·광고 수는 결정 요인이 아니다." },
+        { "name": "정보가이드", "handle": "happybuyrus", "field": "코인·세금", "rank": "다음 2위", "chars": 2469, "images": 4, "tables": 0, "h2": "1/4", "anchors": 0, "internal": 2, "tags": 10, "ads": 3, "note": "2,469자 짧은 분량으로 상위 — 제목 키워드 정합." },
+        { "name": "큐아트 건강", "handle": "qart7210", "field": "건강·검진", "rank": "다음 6·8위", "chars": 4417, "images": 6, "tables": 2, "h2": "9/2", "anchors": 6, "internal": 11, "tags": 10, "ads": 3, "note": "4,417~5,142자 · 검사 축 클러스터 sitemap 863편." },
+        { "name": "건강한페이지", "handle": "healthguide716", "field": "건강·검진", "rank": "다음 8위", "chars": 3014, "images": 1, "tables": 2, "h2": "6/0", "anchors": 6, "internal": 7, "tags": 8, "ads": 1, "note": "카테고리 이름 자체가 검색 키워드 · 11/08 이후 4주 공백에도 1~3위." },
+        { "name": "약잘알", "handle": "pillright", "field": "건강·검진", "rank": "다음 2위", "chars": 4771, "images": 6, "tables": 2, "h2": "9/3", "anchors": 0, "internal": 8, "tags": 7, "ads": 1, "note": "환자 질문 인용 도입 + 해요체 · 같은 검사 축 30편+." }
+      ],
+      "competitors1207": [
+        { "name": "약잘알", "chars": "4,530 / 4,186", "images": "6 / 6", "tables": "1 / 1", "anchors": "0 / 0", "note": "검사 축 30편+ · sitemap 498" },
+        { "name": "건강한페이지", "chars": "4,395 / 3,229", "images": "1 / 1", "tables": "1 / 0", "anchors": "6 / 6", "note": "검사별 카테고리 · sitemap 49" },
+        { "name": "고돌한고돌이", "chars": "3,323 / 2,545", "images": "7 / 3", "tables": "2 / 0", "anchors": "11 / 7", "note": "30초 요약 4줄 + 앵커 11개" },
+        { "name": "원데이원", "chars": "4,357 / 4,318", "images": "5 / 5", "tables": "3 / 3", "anchors": "13 / 13", "note": "앵커 13개 · sitemap 874" },
+        { "name": "퍼니듀드", "chars": "2,030", "images": "0", "tables": "1", "anchors": "0", "note": "이미지 0장으로 구글 상위 2번째" }
+      ],
+      "techniques": [
+        { "n": 1, "title": "첫 화면 5요소", "desc": "검색어가 든 제목·인용 → 1~2문장 즉답 → 한눈에 표 1개 → 목차 5~7 앵커 → 하단 관련글 카드", "source": "다음 상위 6곳 공통 (11/22 실측)" },
+        { "n": 2, "title": "첫 400자 즉답", "desc": "티스토리 자동 메타 설명은 본문 첫 400자. 목차가 아니라 결론·키워드가 먼저 와야 스니펫이 산다.", "source": "11/22 벤치마킹 · 12/19 전수 점검" },
+        { "n": 3, "title": "30초 요약 3줄 + 앵커 목차 8~10개", "desc": "스크롤 전에 답을 준다 — 고돌한고돌이 앵커 11개, 원데이원 13개", "source": "경쟁 5곳 계량 (12/07)" },
+        { "n": 4, "title": "검사 패널 클러스터 (허브↔위성)", "desc": "같은 검사 축을 6~30편으로 쌓아 주제 권위를 만든다 — 약잘알 30편+, 큐아트 863편", "source": "경쟁 5곳 계량 (12/07)" },
+        { "n": 5, "title": "인터랙티브 위젯·계산기", "desc": "계산기 5종 + calculator-hub을 글 안에 임베드해 체류·재방문을 만든다.", "source": "12/20 임베드 완료 · 위젯 5종 200" },
+        { "n": 6, "title": "내부 링크 2개 로드맵 동선", "desc": "'함께 보면 좋은 글'을 단순 나열이 아닌 다음 행동 맥락으로 — 라이브 200 OK만", "source": "SOP §41·§43 (12/18~19)" },
+        { "n": 7, "title": "제목 앞 10자 검색어 원형 + 숫자 1개", "desc": "검색어 원형을 맨 앞에 두고 결과 숫자 1개·30자 이내 (P0)", "source": "11/22 벤치마킹 · 12/07 승인" },
+        { "n": 8, "title": "「내 조건만 눌러보는」 3단 아코디언/분기 블록", "desc": "<details> 기반, 스크립트 없이 체류 +30~40초 & 댓글 질문 유도 — 독자가 자기 조건만 펼쳐 보는 3단 분기", "source": "사용자 추가 지시 (2026-12-20) · 적용 확정", "confirmed": true, "new": true },
+        { "n": 9, "title": "글 말미 「카톡 저장용 1장 요약 카드」", "desc": "글 끝 1장 요약 카드로 단톡방 공유·재방문 역유입 유도", "source": "사용자 추가 지시 (2026-12-20) · 적용 확정", "confirmed": true, "new": true },
+        { "n": 10, "title": "「3문항 미니 자가진단 O/X」", "desc": "3문항 O/X로 독자가 자기 상태를 바로 점검 — 결과에 따라 다음 글로 이동", "source": "사용자 추가 지시 (2026-12-20 '녹여줘') · 적용 확정", "confirmed": true, "new": true },
+        { "n": 11, "title": "「A vs B 사례 비교 타임라인」", "desc": "A와 B 두 사례를 같은 시간축에 나란히 놓고 차이를 한눈에 — 스크롤 체류·저장 유도", "source": "사용자 추가 지시 (2026-12-20 '녹여줘') · 적용 확정", "confirmed": true, "new": true },
+        { "n": 12, "title": "「당장 오늘 할 일 1·2·3단계 액션 박스」", "desc": "읽고 끝나지 않게 오늘 바로 할 일 3단계를 박스로 제시 — 저장·재방문·댓글 질문 유도", "source": "사용자 추가 지시 (2026-12-20 '녹여줘') · 적용 확정", "confirmed": true, "new": true }
+      ]
+    },
+    "oss": {
+      "title": "GitHub 오픈소스 트렌드 & 클로드 코드 일일 운영 피드",
+      "desc": "2026-12-20 13:40 KST GitHub API + 클론 실측. ★·푸시일은 조회 시점 값.",
+      "repos": [
+        { "rank": 1, "name": "Illyism/seo-skills", "url": "https://github.com/Illyism/seo-skills", "stars": 2641, "forks": 278, "lastPush": "2026-12-15", "license": "MIT", "version": "v1.5.3", "size": "스킬 32종", "role": "제목·리프레시·내부링크·AI 티 제거 마크다운 32종", "monetize": "노출↑ · CTR↑ · 체류↑", "risk": "코드 저장소 전제 → 티스토리 HTML 편집안으로 변환. GSC 스킬은 제3자 MCP 의존(연결 금지)", "pick": true },
+        { "rank": 2, "name": "coreyhaines31/marketingskills", "url": "https://github.com/coreyhaines31/marketingskills", "stars": 67288, "forks": 10073, "lastPush": "2026-12-17", "license": "MIT", "version": "v2.14.64", "size": "스킬 53종", "role": "CRO·카피·무료 툴(계산기)·분석·A/B", "monetize": "전환율↑ · 체류↑ · 수익형 인터랙티브 기획", "risk": "SaaS 중심 스킬 다수 → 블로그용 10여 개만 선택 설치 권장", "pick": true },
+        { "rank": 3, "name": "AgriciDaniel/claude-seo", "url": "https://github.com/AgriciDaniel/claude-seo", "stars": 36333, "forks": 4727, "lastPush": "2026-12-16", "license": "MIT", "version": "v3.0.0", "size": "스킬 30 + 에이전트 20", "role": "Claude Code 플러그인형 종합 SEO 감사·E-E-A-T·변화 추적", "monetize": "애드센스 '가치 없는 콘텐츠' 대응 · 검색 성과 추적", "risk": "Python venv + Chromium 필요. /seo audit은 에이전트 18개 병렬 → 사용량 소모 큼", "pick": true },
+        { "rank": 4, "name": "everyinfra/seo-skills", "url": "https://github.com/everyinfra/seo-skills", "stars": 1824, "forks": 17, "lastPush": "2026-12-19", "license": "Apache-2.0", "version": "v0.48.5", "size": "스크립트 103개", "role": "한국 시장(네이버) 기준 포함 SEO/GEO 워크벤치·모니터링", "monetize": "한국어 제목/설명 규격 · 주간 변화 감지", "risk": "문서·스크립트 출력이 중국어 → 한국어 요약 필요. zens-ink/SEOmator와 일부 중복", "pick": true },
+        { "rank": 5, "name": "devkindhq/search-quality-rater-skill", "url": "https://github.com/devkindhq/search-quality-rater-skill", "stars": 6, "forks": 0, "lastPush": "2026-12-13", "license": "MIT", "version": "v1.0.2", "size": "스킬 1 + 참고문서 5", "role": "구글 검색품질평가 가이드(2025-09판)로 E-E-A-T·Page Quality·Needs Met 등급", "monetize": "내과 재심사(2027-02) '저품질' 판정 사전 점검", "risk": "별점 낮은 신생 저장소(참고용) · 판정은 근거 기반 서술이라 사람 검토 전제", "pick": true }
+      ],
+      "install": {
+        "marketplaces": [
+          "claude plugin marketplace add Illyism/seo-skills",
+          "claude plugin marketplace add coreyhaines31/marketingskills",
+          "claude plugin marketplace add AgriciDaniel/claude-seo",
+          "claude plugin marketplace add everyinfra/seo-skills",
+          "claude plugin marketplace add devkindhq/search-quality-rater-skill"
+        ],
+        "installs": [
+          "claude plugin install illyism-seo-skills@illyism-seo-skills",
+          "claude plugin install marketing-skills@marketingskills",
+          "claude plugin install claude-seo@agricidaniel-claude-seo",
+          "claude plugin install seo-suite@everyinfra-seo-skills",
+          "claude plugin install search-quality-rater@search-quality-rater"
+        ],
+        "npx": [
+          "npx skills add Illyism/seo-skills -a claude-code --skill seo-title-optimization blog-refresher internal-linking unslop-seo on-page intro",
+          "npx skills add coreyhaines31/marketingskills -a claude-code --skill cro copy-editing copywriting free-tools analytics ab-testing"
+        ],
+        "note": "설치 후 /reload-plugins 또는 재시작. claude-seo는 /seo setup → /seo doctor. 첫 테스트는 단일 페이지 명령부터(주간 사용량 보호)."
+      },
+      "actions": [
+        { "rank": 1, "title": "Illyism/seo-skills + search-quality-rater 설치 후 내과 허브 3편 모의 채점", "detail": "PC 클로드 코드에서 마켓 추가 → 설치 → /reload-plugins. search-quality-rater로 허브 3편 PQ·E-E-A-T 등급, Illyism seo-title-optimization으로 클릭 0인 6편 제목 대안.", "owner": "로컬 PC", "effort": "15분", "impact": "노출·CTR·E-E-A-T", "command": "claude plugin marketplace add Illyism/seo-skills" },
+        { "rank": 2, "title": "투탐 고아 58편 내부링크 후보표 (internal-linking, 읽기 전용)", "detail": "완전 고아 58편 중 운영기 in=0 18편 우선. 앵커는 문단에 있는 단어 그대로, 글당 최대 3개, 같은 대상 8개 이하. 티스토리 로그인 없이 후보표만.", "owner": "클로드 코드", "effort": "20분", "impact": "색인 탐색·페이지뷰", "command": "internal-linking 스킬로 invest-join.tistory.com 고아 글 연결 후보표만 뽑아줘" },
+        { "rank": 3, "title": "제목·도입부 6편 교정 효과 측정 준비 (12/26)", "detail": "6편(#18·#13·#22·#115·#105·#103)은 12/20 반영 완료. 12/26 창에서 7일 CTR·노출·순위 전/후 비교표와 GSC CSV 재뽑기. 12/27 광고 재측정과 함께.", "owner": "소라게 · 클로드 코드", "effort": "15분", "impact": "CTR", "command": "12/26 GSC 7일 CSV로 6편 CTR 전/후 비교" }
+      ],
+      "excluded": [
+        { "name": "seo-skills/seo-audit-skill", "reason": "제외(중복) — SEOmator와 동일 저장소" },
+        { "name": "Affitor/affiliate-skills", "reason": "보류 — 본진 제휴 링크는 저품질 리스크로 불필요" },
+        { "name": "AgriciDaniel/claude-blog", "reason": "보류 — 제작 SOP와 역할 중복 + 무거운 의존성" },
+        { "name": "zubair-trabzada/geo-seo-claude", "reason": "보류 — 티스토리 robots AI 크롤러 차단으로 효용 상한" },
+        { "name": "Ryze-AI-Adgent/google-analytics-mcp", "reason": "보류 — GA4 미설치" },
+        { "name": "NicoSKOOL/jev-internal-links", "reason": "보류 — OpenRouter 유료 키 필요" }
+      ],
+      "trending": {
+        "lastChecked": "2026-12-20 13:40 KST",
+        "schedule": "매주 수요일 08:00 — GitHub 트렌딩 점검(릴스·모션·자막·SFX 우선)",
+        "source": "work/blog_monetization_cc_skills_1220.md"
+      }
+    },
+    "feed": {
+      "title": "12/20 오늘의 운영 피드",
+      "today": [
+        { "tag": "로그인", "text": "티스토리 1회 로그인 묶음 실행 (카카오 캡차 1회 사용자 인계) → '이 서비스만 로그아웃' 완료" },
+        { "tag": "내과", "text": "/pages/terms 신설 · /pages/about 패치 · 헤더 로고 19,127B 교체" },
+        { "tag": "내과", "text": "푸터 5링크 200 · 허브 3편 상호링크 · 위젯 2종(#71·#68) 임베드" },
+        { "tag": "투탐", "text": "/pages/* 4종 신설 · 푸터 5링크 · 헤더 로고 23,210B 교체" },
+        { "tag": "투탐", "text": "위젯 3종(#171·#172·#170) + calculator-hub 연결 · #127 404 링크 교체" },
+        { "tag": "공통", "text": "6편 제목·도입부 교정 · #61 404 링크 교체 · 외부 댓글 답글 6건" },
+        { "tag": "수익", "text": "투탐 노출 상위 3편(#115·#109·#107) 30% 지점 광고 블록 삽입 → 12/27 재측정" },
+        { "tag": "품앗이", "text": "12/20 4곳 선구독·좋아요·댓글 · D+5 3곳 구독 취소" }
+      ],
+      "upcomingNote": "아래 일정은 keyDates와 같은 원본이다."
+    }
+  }
+}

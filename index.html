@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>티스토리 2블로그 수익화 전략 대시보드 — 3D Command Center</title>
+  <meta name="description" content="내과 건강노트 × 투자탐험가 3D 수익화 전략 대시보드. 실측 데이터(dashboard_data.json)로 매일 자동 갱신되는 수익 퍼널·사일로·5패턴·벤치마킹·오픈소스 피드.">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="티스토리 2블로그 수익화 전략 대시보드">
+  <meta property="og:description" content="내과 건강노트 × 투자탐험가 — 3D 수익화 Command Center">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-account="health" data-screen="funnel">
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="aurora aurora-a" aria-hidden="true"></div>
+  <div class="aurora aurora-b" aria-hidden="true"></div>
+  <div class="aurora aurora-c" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <span class="bm-ring r1"></span>
+        <span class="bm-ring r2"></span>
+        <span class="bm-core"></span>
+      </div>
+      <div class="brand-text">
+        <p class="eyebrow">TISTORY COMMAND CENTER · 3D</p>
+        <h1 id="page-title">티스토리 2블로그 수익화 전략 대시보드</h1>
+      </div>
+    </div>
+    <div class="top-meta">
+      <span class="chip" id="data-date">데이터 —</span>
+      <span class="chip chip-soft" id="version-chip">v—</span>
+      <a class="chip chip-link" id="repo-link" href="#" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
+    </div>
+  </header>
+
+  <main id="app" hidden>
+    <!-- HERO / DUAL ACCOUNT 3D CARDS -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-head">
+        <div class="hero-copy">
+          <p class="eyebrow">DUAL ACCOUNT VIEW</p>
+          <h2 class="hero-title" id="hero-heading">두 계정을 3D 카드로 전환하며<br><span class="grad-text">수익 퍼널의 병목</span>을 본다</h2>
+          <p class="hero-verdict" id="hero-verdict"></p>
+        </div>
+        <div class="countdown glass" id="countdown" aria-live="polite">
+          <p class="eyebrow">ADSENSE RE-CHECK</p>
+          <div class="countdown-days"><span id="cd-days">D-—</span></div>
+          <p class="countdown-label" id="cd-label">2027-01-19 점검 · 2월 초 재신청</p>
+          <div class="countdown-bar"><span id="cd-fill"></span></div>
+        </div>
+      </div>
+
+      <div class="account-stage" id="account-stage">
+        <div class="stage-glow" aria-hidden="true"></div>
+        <article class="account-card glass" id="card-health" data-account="health" tabindex="0" role="button" aria-pressed="true">
+          <div class="card-shine" aria-hidden="true"></div>
+          <div class="card-top">
+            <span class="card-badge" id="card-health-badge">🩺</span>
+            <span class="card-state" id="card-health-state">—</span>
+          </div>
+          <h3 class="card-name">내과 건강노트</h3>
+          <p class="card-handle">health-liver.tistory.com</p>
+          <p class="card-tagline">검진 결과지·수치 해석 · YMYL 건강</p>
+          <div class="card-stats" id="card-health-stats"></div>
+          <p class="card-status" id="card-health-status"></p>
+          <div class="card-foot"><span>클릭하여 전환</span><span class="card-arrow">→</span></div>
+        </article>
+
+        <div class="stage-divider" aria-hidden="true"><span>⇄</span></div>
+
+        <article class="account-card glass" id="card-invest" data-account="invest" tabindex="0" role="button" aria-pressed="false">
+          <div class="card-shine" aria-hidden="true"></div>
+          <div class="card-top">
+            <span class="card-badge" id="card-invest-badge">🪙</span>
+            <span class="card-state" id="card-invest-state">—</span>
+          </div>
+          <h3 class="card-name">투자탐험가</h3>
+          <p class="card-handle">invest-join.tistory.com</p>
+          <p class="card-tagline">코인·세금·ETF·연금 — 공격적 수익화 보드</p>
+          <div class="card-stats" id="card-invest-stats"></div>
+          <p class="card-status" id="card-invest-status"></p>
+          <div class="card-foot"><span>클릭하여 전환</span><span class="card-arrow">→</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- KPI STRIP -->
+    <section class="kpi-strip" id="kpi-strip" aria-label="핵심 지표"></section>
+
+    <!-- SCREEN TABS -->
+    <nav class="screen-tabs glass" role="tablist" aria-label="대시보드 화면">
+      <button class="tab-btn is-active" data-screen="funnel" role="tab" aria-selected="true" aria-controls="screen-funnel">
+        <span class="tab-no">01</span><span>수익 퍼널</span>
+      </button>
+      <button class="tab-btn" data-screen="silo" role="tab" aria-selected="false" aria-controls="screen-silo">
+        <span class="tab-no">02</span><span>사일로 &amp; 5패턴</span>
+      </button>
+      <button class="tab-btn" data-screen="benchmark" role="tab" aria-selected="false" aria-controls="screen-benchmark">
+        <span class="tab-no">03</span><span>체류·벤치마킹</span>
+      </button>
+      <button class="tab-btn" data-screen="feed" role="tab" aria-selected="false" aria-controls="screen-feed">
+        <span class="tab-no">04</span><span>오픈소스 &amp; 피드</span>
+      </button>
+      <span class="tab-indicator" id="tab-indicator" aria-hidden="true"></span>
+    </nav>
+
+    <!-- SCREEN 01 : FUNNEL -->
+    <section class="screen is-active" id="screen-funnel" data-screen="funnel" role="tabpanel">
+      <div class="section-head">
+        <p class="eyebrow">SCREEN 01 · 3D REVENUE FUNNEL</p>
+        <h3 id="funnel-title">수익 퍼널 — 발행에서 예상수익까지</h3>
+        <p class="section-desc" id="funnel-desc"></p>
+      </div>
+
+      <div class="funnel-layout">
+        <div class="funnel-3d glass" id="funnel-3d">
+          <div class="funnel-stage" id="funnel-stage" aria-hidden="true"></div>
+          <div class="funnel-flow" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p class="funnel-hint">링크에 마우스를 올리면 단계가 강조됩니다 · 단계는 위(발행)에서 아래(수익)로 좁아집니다</p>
+        </div>
+        <div class="funnel-list" id="funnel-list"></div>
+      </div>
+
+      <div class="bottleneck-row" id="bottleneck-row"></div>
+
+      <div class="glass panel drill-panel">
+        <div class="panel-head">
+          <p class="eyebrow">DRILL DOWN</p>
+          <h4 id="drill-title">선택한 단계</h4>
+        </div>
+        <div id="drill-body" class="drill-body"></div>
+      </div>
+
+      <div class="glass panel approval-panel" id="approval-panel">
+        <div class="panel-head">
+          <p class="eyebrow">ADSENSE · E-E-A-T</p>
+          <h4 id="approval-title">애드센스 승인 게이지 &amp; YMYL·E-E-A-T</h4>
+        </div>
+        <div class="approval-grid">
+          <div class="approval-col">
+            <div class="gauge-row" id="approval-gauge"></div>
+            <ul class="checklist" id="approval-checklist"></ul>
+          </div>
+          <div class="approval-col">
+            <div class="eeat-meter" id="eeat-meter"></div>
+            <div class="pillars" id="pillars"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 02 : SILO & PATTERNS -->
+    <section class="screen" id="screen-silo" data-screen="silo" role="tabpanel">
+      <div class="section-head">
+        <p class="eyebrow">SCREEN 02 · SILO &amp; PATTERN DIVERSITY</p>
+        <h3 id="silo-title">주제 사일로 — 허브 ↔ 위성 ↔ 위젯</h3>
+        <p class="section-desc" id="silo-desc"></p>
+      </div>
+
+      <div class="silo-grid">
+        <div class="orbit-card glass">
+          <div class="orbit-wrap">
+            <svg class="orbit-svg" id="orbit-svg" viewBox="0 0 600 600" aria-hidden="true"></svg>
+            <div class="orbit-rings" aria-hidden="true">
+              <span class="oring or1"></span><span class="oring or2"></span><span class="oring or3"></span>
+            </div>
+            <div class="orbit-nodes" id="orbit-nodes"></div>
+          </div>
+          <div class="orbit-legend">
+            <span><i class="dot dot-hub"></i>허브</span>
+            <span><i class="dot dot-sat"></i>위성(카테고리)</span>
+            <span><i class="dot dot-widget"></i>위젯</span>
+          </div>
+        </div>
+
+        <aside class="silo-side glass">
+          <h4 id="silo-hub-label">허브</h4>
+          <ul class="hub-list" id="silo-hub-list"></ul>
+          <h4>연결된 위젯</h4>
+          <ul class="widget-list" id="silo-widget-list"></ul>
+          <h4>내부 링크 그래프 <small>· 2026-12-19 실측</small></h4>
+          <div class="graph-stats" id="silo-graph"></div>
+        </aside>
+      </div>
+
+      <div class="patterns glass">
+        <div class="patterns-head">
+          <div>
+            <p class="eyebrow">5 PATTERNS A~E · SOP §38·§44</p>
+            <h4>5패턴(A~E) 다양성 분포</h4>
+          </div>
+          <p class="patterns-rule" id="patterns-rule"></p>
+        </div>
+        <div class="code-row" id="code-row"></div>
+
+        <div class="pattern-stats">
+          <div class="chart-card glass-soft">
+            <h5>최근 5편 첫 블록 분포</h5>
+            <div class="bar-chart" id="firstblock-chart"></div>
+          </div>
+          <div class="chart-card glass-soft">
+            <h5>최근 5편 H2 개수 분포</h5>
+            <div class="bar-chart" id="h2-chart"></div>
+          </div>
+          <div class="chart-card glass-soft wide">
+            <h5>직전 3편 대비 구조 유사도 — 9쌍 (임계 70%)</h5>
+            <div class="sim-chart" id="sim-chart"></div>
+          </div>
+        </div>
+        <div class="pattern-summary" id="pattern-summary"></div>
+        <p class="note" id="pattern-note"></p>
+      </div>
+    </section>
+
+    <!-- SCREEN 03 : BENCHMARK & DWELL -->
+    <section class="screen" id="screen-benchmark" data-screen="benchmark" role="tabpanel">
+      <div class="section-head">
+        <p class="eyebrow">SCREEN 03 · BENCHMARK RADAR · DWELL TIME</p>
+        <h3 id="bench-title">체류시간·벤치마킹 트렌드 레이더</h3>
+        <p class="section-desc" id="bench-desc"></p>
+      </div>
+
+      <div class="bench-grid" id="bench-grid"></div>
+
+      <div class="glass panel">
+        <div class="panel-head">
+          <p class="eyebrow">2026-12-07 · 내과 경쟁 5곳</p>
+          <h4>경쟁 5곳 계량 — 두 편씩 같은 스크립트로 측정</h4>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="comp-table">
+            <thead>
+              <tr><th>채널</th><th>본문(자)</th><th>이미지</th><th>표</th><th>목차 앵커</th><th>한 줄 특징</th></tr>
+            </thead>
+            <tbody id="comp-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section-sub">
+        <p class="eyebrow">OUR REMIX · APPLIED</p>
+        <h4 id="tech-title">우리 블로그 적용 확정 기법</h4>
+      </div>
+      <div class="tech-grid" id="tech-grid"></div>
+    </section>
+
+    <!-- SCREEN 04 : OSS & FEED -->
+    <section class="screen" id="screen-feed" data-screen="feed" role="tabpanel">
+      <div class="section-head">
+        <p class="eyebrow">SCREEN 04 · OPEN SOURCE &amp; DAILY OPS</p>
+        <h3 id="feed-title">GitHub 오픈소스 트렌드 &amp; 클로드 코드 일일 운영 피드</h3>
+        <p class="section-desc" id="feed-desc"></p>
+      </div>
+
+      <div class="feed-grid">
+        <div class="glass panel actions-panel">
+          <div class="panel-head">
+            <p class="eyebrow">TODAY · TOP 3 ACTIONS</p>
+            <h4>오늘 적용할 액션 Top 3</h4>
+          </div>
+          <div id="actions"></div>
+        </div>
+        <div class="glass panel today-panel">
+          <div class="panel-head">
+            <p class="eyebrow">2026-12-20 · DONE</p>
+            <h4>오늘의 운영 피드</h4>
+          </div>
+          <ol class="today-feed" id="today-feed"></ol>
+        </div>
+      </div>
+
+      <div class="section-sub">
+        <p class="eyebrow">GITHUB TRENDING · 2026-12-20 13:40 KST</p>
+        <h4>수익화용 클로드 코드 스킬·오픈소스 Top 5</h4>
+      </div>
+      <div class="repo-grid" id="repo-grid"></div>
+
+      <div class="glass panel install-panel">
+        <div class="panel-head">
+          <p class="eyebrow">CLAUDE CODE SETUP</p>
+          <h4>Illyism/seo-skills 등 세팅 명령</h4>
+        </div>
+        <div id="install-cmds"></div>
+        <p class="note" id="install-note"></p>
+      </div>
+
+      <div class="feed-grid">
+        <div class="glass panel">
+          <div class="panel-head">
+            <p class="eyebrow">UPCOMING</p>
+            <h4>다음 일정</h4>
+          </div>
+          <div class="timeline" id="upcoming"></div>
+        </div>
+        <div class="glass panel">
+          <div class="panel-head">
+            <p class="eyebrow">EXCLUDED / HOLD</p>
+            <h4>제외·보류 후보</h4>
+          </div>
+          <ul class="excluded-list" id="excluded-list"></ul>
+          <p class="note" id="trending-note"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="footer-inner">
+      <div>
+        <p class="eyebrow">SOURCES · 실측 데이터만</p>
+        <ul class="source-list" id="source-list"></ul>
+      </div>
+      <div class="footer-meta">
+        <p id="footer-updated">—</p>
+        <p id="footer-principle">—</p>
+        <p><a id="footer-repo" href="#" target="_blank" rel="noopener">GitHub</a> · <a id="footer-pages" href="#" target="_blank" rel="noopener">Pages</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="state-overlay" id="loading">
+    <div class="loader-orb"><span></span></div>
+    <p>dashboard_data.json 불러오는 중…</p>
+  </div>
+  <div class="state-overlay error" id="error" hidden>
+    <p><strong>dashboard_data.json을 불러오지 못했습니다.</strong></p>
+    <p>GitHub Pages에서 열거나, 폴더에서 <code>python -m http.server 8000</code> 후 <code>http://localhost:8000</code>로 접속하세요.</p>
+    <p class="note" id="error-detail"></p>
+  </div>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
